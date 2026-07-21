@@ -23,6 +23,34 @@ public class KeyHandler implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
+        if (gamePanel.gameState == gamePanel.GAME_STATE_TITLE) {
+            if (code == KeyEvent.VK_W || code == KeyEvent.VK_UP) {
+                gamePanel.ui.commandNum--;
+                if (gamePanel.ui.commandNum < 0) {
+                    gamePanel.ui.commandNum = 2;
+                }
+            }
+            if (code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) {
+                gamePanel.ui.commandNum++;
+                if (gamePanel.ui.commandNum > 2) {
+                    gamePanel.ui.commandNum = 0;
+                }
+            }
+
+            if (code == KeyEvent.VK_ENTER) {
+                if (gamePanel.ui.commandNum == 0) {
+                    gamePanel.gameState = gamePanel.GAME_STATE_PLAY;
+                    gamePanel.playMusic(0);
+                }
+                if (gamePanel.ui.commandNum == 1) {
+                    // add later
+                }
+                if (gamePanel.ui.commandNum == 2) {
+                    System.exit(0);
+                }
+            }
+        }
+
         //  PLAY STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_PLAY) {
 

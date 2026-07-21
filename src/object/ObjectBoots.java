@@ -1,23 +1,15 @@
 package object;
 
+import entity.Entity;
 import main.GamePanel;
 
-import javax.imageio.ImageIO;
-import java.io.IOException;
+public class ObjectBoots extends Entity {
 
-public class ObjectBoots extends SuperObject{
-
-    GamePanel gamePanel;
 
     public ObjectBoots(GamePanel gamePanel) {
+        super(gamePanel);
+
         name = "Boots";
-        try {
-
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/boots.png"));
-            ut.scaleImage(image, gamePanel.tileSize, gamePanel.tileSize);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        down1 = setup("/objects/boots.png");
     }
 }

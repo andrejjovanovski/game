@@ -43,6 +43,10 @@ public class Player extends Entity {
         worldY = gamePanel.tileSize * 21;
         speed = 4;
         direction = "down";
+
+        //  PLAYER STATUS
+        maxHp = 6;
+        hp = maxHp;
     }
 
     public void getPlayerImage() {
@@ -83,6 +87,17 @@ public class Player extends Entity {
             int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
             interactNPC(npcIndex);
 
+            //  CHECK MONSTER COLLISION
+            int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+            contactMonster(monsterIndex);
+
+
+            //  CHECK EVENT
+            gamePanel.eventHandler.checkEvent();
+
+            gamePanel.keyHandler.enterPressed = false;
+
+
             // IF COLLISION IS FALSE, PLAYER CAN MOVE
             if (!collisionOn) {
                 switch (direction) {
@@ -111,6 +126,24 @@ public class Player extends Entity {
                 spriteCounter = 0;
             }
         }
+
+        if (invincible) {
+            invincibleCounter++;
+            if (invincibleCounter > 60) {
+                invincible = false;
+                invincibleCounter = 0;
+            }
+        }
+    }
+
+    private void contactMonster(int monsterIndex) {
+
+        if (monsterIndex != 999) {
+            if (!invincible) {
+                hp -= 1;
+                invincible = true;
+            }
+        }
     }
 
     private void interactNPC(int npcIndex) {
@@ -120,7 +153,6 @@ public class Player extends Entity {
                 gamePanel.npc[npcIndex].speak();
             }
         }
-        gamePanel.keyHandler.enterPressed = false;
     }
 
     public void pickUpObject(int index) {
@@ -170,6 +202,11 @@ public class Player extends Entity {
                 }
                 break;
         }
+
+        if (invincible) {
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.3f));
+        }
         g2d.drawImage(image, screenX, screenY, null);
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
     }
 }
