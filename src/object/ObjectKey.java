@@ -9,6 +9,6 @@ public class ObjectKey extends Entity {
         super(gamePanel);
 
         name = "Key";
-        down1 = setup("/objects/key.png");
+        down1 = setup("/objects/key.png", gamePanel.tileSize, gamePanel.tileSize);
     }
 }

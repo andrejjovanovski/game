@@ -11,37 +11,63 @@ import java.io.IOException;
 public class Entity {
 
     GamePanel gamePanel;
-    public int worldX, worldY;
-    public int speed;
-
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
-    public String direction = "down";
-
-    public int spriteCounter = 0;
-    public int spriteNumber = 1;
-
-    public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
-    public int solidAreaDefaultX, solidAreaDefaultY;
-    public boolean collisionOn = false;
-    public int actionLockCounter = 0;
-    public boolean invincible = false;
-    public int invincibleCounter = 0;
-    String dialogues[] = new String[20];
-    int dialogueIndex = 0;
+    public BufferedImage attackUp1, attackUp2, attackDown1, attackDown2, attackLeft1, attackLeft2, attackRight1, attackRight2;
     public BufferedImage image, image2, image3;
-    public String name;
-    public boolean collision = false;
-    public int type;
+    public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
+    public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
+    public int solidAreaDefaultX, solidAreaDefaultY;
+    String dialogues[] = new String[20];
 
-    //  CHARACTER STATUS
+
+    //  STATE
+    public int worldX, worldY;
+    public String direction = "down";
+    int dialogueIndex = 0;
+    public int spriteNumber = 1;
+    public boolean collisionOn = false;
+    public boolean invincible = false;
+    public boolean collision = false;
+    boolean attacking = false;
+    public boolean alive = true;
+    public boolean dying = false;
+    boolean hpBarOn = false;
+
+    //  COUNTER
+    public int actionLockCounter = 0;
+    public int invincibleCounter = 0;
+    public int spriteCounter = 0;
+    int dyingCounter = 0;
+    int hpBarCounter = 0;
+
+    //  CHARACTER ATTRIBUTES
     public int hp, maxHp;
+    public String name;
+    public int speed;
+    public int type;
+    public int level;
+    public int exp;
+    public int strength;
+    public int attack;
+    public int defense;
+    public int dexterity;
+    public int nextLevelExp;
+    public int coins;
+    public Entity currentWeapon;
+    public Entity currentShield;
+
+    //  ITEM ATTRIBUTES
+    public int attackValue;
+    public int defenseValue;
+
 
     public Entity(GamePanel gamePanel) {
         this.gamePanel = gamePanel;
     }
 
-    public void setAction() {
-    }
+    public void setAction() {}
+
+    public void damageReactions() {}
 
     public void speak() {
 
@@ -80,6 +106,7 @@ public class Entity {
 
         if (this.type == 2 && contactPlayer) {
             if (!gamePanel.player.invincible) {
+                gamePanel.playSE(6);
                 gamePanel.player.hp -= 1;
                 gamePanel.player.invincible = true;
             }
@@ -88,18 +115,10 @@ public class Entity {
         // IF COLLISION IS FALSE, PLAYER CAN MOVE
         if (!collisionOn) {
             switch (direction) {
-                case "up":
-                    worldY -= speed;
-                    break;
-                case "down":
-                    worldY += speed;
-                    break;
-                case "left":
-                    worldX -= speed;
-                    break;
-                case "right":
-                    worldX += speed;
-                    break;
+                case "up": worldY -= speed; break;
+                case "down": worldY += speed; break;
+                case "left": worldX -= speed; break;
+                case "right": worldX += speed; break;
             }
         }
 
@@ -111,6 +130,14 @@ public class Entity {
                 spriteNumber = 1;
             }
             spriteCounter = 0;
+        }
+
+        if (invincible) {
+            invincibleCounter++;
+            if (invincibleCounter > 40) {
+                invincible = false;
+                invincibleCounter = 0;
+            }
         }
     }
 
@@ -162,18 +189,73 @@ public class Entity {
                     break;
             }
 
+            //  MONSTER HP BAR
+            if (type == 2 && hpBarOn) {
+
+                double oneScale = (double) gamePanel.tileSize / maxHp;
+                double hpBarValue = oneScale * hp;
+
+                g2d.setColor(new Color(35, 35, 35));
+                g2d.fillRect(screenX - 1, screenY - 16, gamePanel.tileSize+2, 12);
+
+                g2d.setColor(new Color(255, 0, 30));
+                g2d.fillRect(screenX, screenY - 15, (int) hpBarValue, 10);
+
+                hpBarCounter++;
+                if (hpBarCounter > 600) {
+                    hpBarOn = false;
+                    hpBarCounter = 0;
+                }
+            }
+
+            if (invincible) {
+                hpBarOn = true;
+                changeAlpha(g2d, 0.4f);
+            }
+
+            if (dying) {
+                dyingAnimation(g2d);
+            }
+
             g2d.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
+
+            changeAlpha(g2d, 1f);
+
         }
     }
 
-    public BufferedImage setup(String imagePath) {
+    private void dyingAnimation(Graphics2D g2d) {
+
+        dyingCounter++;
+        int interval = 5;
+
+        if (dyingCounter <= interval) {changeAlpha(g2d, 0f);}
+        if (dyingCounter > interval && dyingCounter <= interval * 2) {changeAlpha(g2d, 1f);}
+        if (dyingCounter > interval * 2 && dyingCounter <= interval * 3) {changeAlpha(g2d, 0f);}
+        if (dyingCounter > interval * 3 && dyingCounter <= interval * 4) {changeAlpha(g2d, 1f);}
+        if (dyingCounter > interval * 4 && dyingCounter <= interval * 5) {changeAlpha(g2d, 0f);}
+        if (dyingCounter > interval * 5 && dyingCounter <= interval * 6) {changeAlpha(g2d, 1f);}
+        if (dyingCounter > interval * 6 && dyingCounter <= interval * 7) {changeAlpha(g2d, 1f);}
+        if (dyingCounter > interval * 7 && dyingCounter <= interval * 8) {changeAlpha(g2d, 1f);}
+
+        if (dyingCounter > interval * 8) {
+            dying = false;
+            alive = false;
+        }
+    }
+
+    public void changeAlpha(Graphics2D g2d, float alphaValue) {
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alphaValue));
+    }
+
+    public BufferedImage setup(String imagePath, int width, int height) {
         UtilityTool ut = new UtilityTool();
         BufferedImage image = null;
 
         try {
 
             image = ImageIO.read(getClass().getResourceAsStream(imagePath + ".png"));
-            image = ut.scaleImage(image, gamePanel.tileSize, gamePanel.tileSize);
+            image = ut.scaleImage(image, width, height);
 
         } catch (IOException e) {
             e.printStackTrace();

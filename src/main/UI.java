@@ -57,24 +57,131 @@ public class UI {
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2d.setColor(Color.WHITE);
 
+        //  TITLE STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_TITLE) {
             drawTitleScreen();
         }
 
+        //  PLAY STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_PLAY) {
             drawPlayerLife();
         }
 
+        //  PAUSE STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_PAUSE) {
             drawPlayerLife();
-
             drawPauseScreen();
         }
 
+        //  DIALOG STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_DIALOG) {
             drawPlayerLife();
             drawDialogScreen();
         }
+
+        //  CHARACTER STATS STATE
+        if (gamePanel.gameState == gamePanel.GAME_STATE_CHARACTER_STATS) {
+            drawCharacterStatsScreen();
+        }
+    }
+
+    private void drawCharacterStatsScreen() {
+
+        final int frameX = gamePanel.tileSize*2;
+        final int frameY = gamePanel.tileSize;
+        final int frameWidth = gamePanel.tileSize*5;
+        final int frameHeight = gamePanel.tileSize*10;
+
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(g2d.getFont().deriveFont(32F));
+
+        int textX = frameX + 20;
+        int textY = frameY + gamePanel.tileSize;
+        final int lineHeight = 32;
+
+
+        //  TEXT
+        g2d.drawString("Level", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Life", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Strength", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Dexterity", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Attack", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Defense", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("EXP", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Next Level", textX, textY);
+        textY += lineHeight;
+        g2d.drawString("Coins", textX, textY);
+        textY += lineHeight + 20;
+        g2d.drawString("Weapon", textX, textY);
+        textY += lineHeight + 15;
+        g2d.drawString("Shield", textX, textY);
+        textY += lineHeight;
+
+
+        //  VALUES
+        int tailX = (frameX + frameWidth) - 30;
+        textY = frameY + gamePanel.tileSize;
+        String value;
+
+        value = String.valueOf(gamePanel.player.level);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.hp + "/" + gamePanel.player.maxHp);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.strength);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.dexterity);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.attack);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.defense);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.exp);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.nextLevelExp);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.coins);
+        textX = getXForAlignToRightText(value, tailX);
+        g2d.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        g2d.drawImage(gamePanel.player.currentWeapon.down1, tailX - gamePanel.tileSize, textY - 14, null);
+        textY += gamePanel.tileSize;
+        g2d.drawImage(gamePanel.player.currentShield.down1, tailX - gamePanel.tileSize, textY - 14, null);
+
+
     }
 
     private void drawPlayerLife() {
@@ -204,6 +311,13 @@ public class UI {
     public int getXForCenteredText(String text) {
         int length = (int) g2d.getFontMetrics().getStringBounds(text, g2d).getWidth();
         int x = (gamePanel.screenWidth / 2) - (length / 2);
+
+        return x;
+    }
+
+    public int getXForAlignToRightText(String text, int tailX) {
+        int length = (int) g2d.getFontMetrics().getStringBounds(text, g2d).getWidth();
+        int x = tailX - length;
 
         return x;
     }

@@ -5,10 +5,15 @@ import main.GamePanel;
 
 import java.util.Random;
 
+
 public class MonsterGreenSlime extends Entity {
+
+    GamePanel gamePanel;
 
     public MonsterGreenSlime(GamePanel gamePanel) {
         super(gamePanel);
+
+        this.gamePanel = gamePanel;
 
         type = 2;
         name="Green Slime";
@@ -27,14 +32,14 @@ public class MonsterGreenSlime extends Entity {
     }
 
     public void getImage() {
-        up1 = setup("/monsters/greenslime_down_1");
-        up1 = setup("/monsters/greenslime_down_2");
-        down1 = setup("/monsters/greenslime_down_1");
-        down2 = setup("/monsters/greenslime_down_2");
-        left1 = setup("/monsters/greenslime_down_1");
-        left2 = setup("/monsters/greenslime_down_2");
-        right1 = setup("/monsters/greenslime_down_1");
-        right2 = setup("/monsters/greenslime_down_2");
+        up1 = setup("/monsters/greenslime_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        up1 = setup("/monsters/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        down1 = setup("/monsters/greenslime_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        down2 = setup("/monsters/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        left1 = setup("/monsters/greenslime_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        left2 = setup("/monsters/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        right1 = setup("/monsters/greenslime_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        right2 = setup("/monsters/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
     }
 
     public void setAction() {
@@ -60,6 +65,12 @@ public class MonsterGreenSlime extends Entity {
 
             actionLockCounter = 0;
         }
+    }
+
+    public void damageReaction() {
+
+        actionLockCounter = 0;
+        direction = gamePanel.player.direction;
     }
 
 }

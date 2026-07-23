@@ -82,6 +82,7 @@ public class EventHandler {
 
     private void damagePit(int col, int row, int gameState) {
         gamePanel.gameState = gameState;
+        gamePanel.playSE(6);
         gamePanel.ui.currentDialog = "You fell into a pit!";
         gamePanel.player.hp -= 1;
 //        eventRectangle[col][row].eventDone = true;
@@ -91,6 +92,8 @@ public class EventHandler {
     public void healingPool(int col, int row, int gameState) {
         if (gamePanel.keyHandler.enterPressed) {
             gamePanel.gameState = gameState;
+            gamePanel.player.attackCanceled = true;
+            gamePanel.playSE(2);
             gamePanel.ui.currentDialog = "You drink the water.\nYou feel better!";
             gamePanel.player.hp = gamePanel.player.maxHp;
         }

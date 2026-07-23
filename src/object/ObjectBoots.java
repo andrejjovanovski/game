@@ -10,6 +10,6 @@ public class ObjectBoots extends Entity {
         super(gamePanel);
 
         name = "Boots";
-        down1 = setup("/objects/boots.png");
+        down1 = setup("/objects/boots.png", gamePanel.tileSize, gamePanel.tileSize);
     }
 }

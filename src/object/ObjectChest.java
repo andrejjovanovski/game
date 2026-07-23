@@ -14,6 +14,6 @@ public class ObjectChest extends Entity {
         super(gamePanel);
 
         name = "Chest";
-        down1 = setup("/objects/chest.png");
+        down1 = setup("/objects/chest.png", gamePanel.tileSize, gamePanel.tileSize);
     }
 }
