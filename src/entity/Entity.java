@@ -44,7 +44,6 @@ public class Entity {
     public int hp, maxHp;
     public String name;
     public int speed;
-    public int type;
     public int level;
     public int exp;
     public int strength;
@@ -59,6 +58,17 @@ public class Entity {
     //  ITEM ATTRIBUTES
     public int attackValue;
     public int defenseValue;
+    public String description = "";
+
+    //  TYPE
+    public int type;
+    public final int TYPE_PLAYER = 0;
+    public final int TYPE_NPC = 1;
+    public final int TYPE_MONSTER = 2;
+    public final int TYPE_SWORD = 3;
+    public final int TYPE_AXE = 4;
+    public final int TYPE_SHIELD = 5;
+    public final int TYPE_CONSUMABLE = 6;
 
 
     public Entity(GamePanel gamePanel) {
@@ -66,6 +76,8 @@ public class Entity {
     }
 
     public void setAction() {}
+
+    public void use(Entity entity) {}
 
     public void damageReactions() {}
 
@@ -104,10 +116,16 @@ public class Entity {
         gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
         boolean contactPlayer = gamePanel.collisionChecker.checkPlayer(this);
 
-        if (this.type == 2 && contactPlayer) {
+        if (this.type == TYPE_MONSTER && contactPlayer) {
             if (!gamePanel.player.invincible) {
                 gamePanel.playSE(6);
-                gamePanel.player.hp -= 1;
+
+                int damage = attack - gamePanel.player.defense;
+                if (damage < 0) {
+                    damage = 0;
+                }
+
+                gamePanel.player.hp -= damage;
                 gamePanel.player.invincible = true;
             }
         }

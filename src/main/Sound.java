@@ -18,6 +18,8 @@ public class Sound {
         soundURL[5] = getClass().getResource("/sounds/hitmonster.wav");
         soundURL[6] = getClass().getResource("/sounds/receivedamage.wav");
         soundURL[7] = getClass().getResource("/sounds/swordswosh.wav");
+        soundURL[8] = getClass().getResource("/sounds/levelup.wav");
+        soundURL[9] = getClass().getResource("/sounds/cursor.wav");
     }
 
     public void setFile(int sound) {

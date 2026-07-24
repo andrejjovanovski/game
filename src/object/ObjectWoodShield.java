@@ -10,6 +10,8 @@ public class ObjectWoodShield extends Entity {
 
         name = "Wood Shield";
         down1 = setup("/objects/shield_wood", gamePanel.tileSize, gamePanel.tileSize);
+        type = TYPE_SHIELD;
         defenseValue = 1;
+        description = "[" + name + "]\nMade by wood.";
     }
 }

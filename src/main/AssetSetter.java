@@ -2,10 +2,7 @@ package main;
 
 import entity.NPC_OldMan;
 import monster.MonsterGreenSlime;
-import object.ObjectBoots;
-import object.ObjectChest;
-import object.ObjectDoor;
-import object.ObjectKey;
+import object.*;
 
 public class AssetSetter {
 
@@ -16,6 +13,37 @@ public class AssetSetter {
     }
 
     public void setObjects() {
+        int i = 0;
+
+        gamePanel.objects[i] = new ObjectKey(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 25;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 19;
+        i++;
+
+        gamePanel.objects[i] = new ObjectKey(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 21;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 19;
+        i++;
+
+        gamePanel.objects[i] = new ObjectKey(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 26;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 21;
+        i++;
+
+        gamePanel.objects[i] = new ObjectAxe(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 33;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 21;
+        i++;
+
+        gamePanel.objects[i] = new ObjectBlueShield(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 35;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 21;
+        i++;
+
+        gamePanel.objects[i] = new ObjectRedPotion(gamePanel);
+        gamePanel.objects[i].worldX = gamePanel.tileSize * 22;
+        gamePanel.objects[i].worldY = gamePanel.tileSize * 27;
+        i++;
 
     }
 
@@ -26,12 +54,35 @@ public class AssetSetter {
     }
 
     public void setMonster() {
-        gamePanel.monster[0] = new MonsterGreenSlime(gamePanel);
-        gamePanel.monster[0].worldX = gamePanel.tileSize * 23;
-        gamePanel.monster[0].worldY = gamePanel.tileSize * 36;
 
-        gamePanel.monster[1] = new MonsterGreenSlime(gamePanel);
-        gamePanel.monster[1].worldX = gamePanel.tileSize * 23;
-        gamePanel.monster[1].worldY = gamePanel.tileSize * 37;
+        int i = 0;
+
+
+        gamePanel.monster[i] = new MonsterGreenSlime(gamePanel);
+        gamePanel.monster[i].worldX = gamePanel.tileSize * 23;
+        gamePanel.monster[i].worldY = gamePanel.tileSize * 36;
+        i++;
+
+        gamePanel.monster[i] = new MonsterGreenSlime(gamePanel);
+        gamePanel.monster[i].worldX = gamePanel.tileSize * 23;
+        gamePanel.monster[i].worldY = gamePanel.tileSize * 37;
+        i++;
+
+        gamePanel.monster[i] = new MonsterGreenSlime(gamePanel);
+        gamePanel.monster[i].worldX = gamePanel.tileSize * 24;
+        gamePanel.monster[i].worldY = gamePanel.tileSize * 37;
+        i++;
+
+        gamePanel.monster[i] = new MonsterGreenSlime(gamePanel);
+        gamePanel.monster[i].worldX = gamePanel.tileSize * 34;
+        gamePanel.monster[i].worldY = gamePanel.tileSize * 42;
+        i++;
+
+        gamePanel.monster[i] = new MonsterGreenSlime(gamePanel);
+        gamePanel.monster[i].worldX = gamePanel.tileSize * 38;
+        gamePanel.monster[i].worldY = gamePanel.tileSize * 42;
+        i++;
+
+
     }
 }

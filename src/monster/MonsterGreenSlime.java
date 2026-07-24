@@ -15,11 +15,14 @@ public class MonsterGreenSlime extends Entity {
 
         this.gamePanel = gamePanel;
 
-        type = 2;
+        type = TYPE_MONSTER;
         name="Green Slime";
         speed = 1;
         maxHp = 4;
         hp = maxHp;
+        attack = 5;
+        defense = 0;
+        exp = 2;
 
         solidArea.x = 3;
         solidArea.y = 18;

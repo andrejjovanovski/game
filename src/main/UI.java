@@ -7,6 +7,9 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+
+import static java.awt.SystemColor.text;
 
 public class UI {
 
@@ -15,11 +18,13 @@ public class UI {
     Font purisaB, maruMonica;
     BufferedImage heartFull, heartHalf, heartBlank;
     public boolean messageOn = false;
-    public String message = "";
-    int messageCounter = 0;
+    ArrayList<String> message = new ArrayList<>();
+    ArrayList<Integer> messageCounter = new ArrayList<>();
     public boolean gameFinished = false;
     public String currentDialog = "";
     public int commandNum = 0;
+    public int slotCol = 0;
+    public int slotRow = 0;
 
 
     public UI(GamePanel gamePanel) {
@@ -44,9 +49,10 @@ public class UI {
 
     }
 
-    public void showMessage(String message) {
-        this.message = message;
-        messageOn = true;
+    public void addMessage(String text) {
+
+        message.add(text);
+        messageCounter.add(0);
     }
 
     public void draw(Graphics2D g2d) {
@@ -65,6 +71,7 @@ public class UI {
         //  PLAY STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_PLAY) {
             drawPlayerLife();
+            drawMessage();
         }
 
         //  PAUSE STATE
@@ -82,15 +89,117 @@ public class UI {
         //  CHARACTER STATS STATE
         if (gamePanel.gameState == gamePanel.GAME_STATE_CHARACTER_STATS) {
             drawCharacterStatsScreen();
+            drawInventory();
         }
+    }
+
+
+    private void drawMessage() {
+
+        int messageX = gamePanel.tileSize;
+        int messageY = gamePanel.tileSize * 4;
+        g2d.setFont(g2d.getFont().deriveFont(Font.BOLD, 24F));
+
+        for (int i = 0; i < message.size(); i++) {
+
+            if (messageCounter.get(i) != null) {
+                g2d.setColor(Color.BLACK);
+                g2d.drawString(message.get(i), messageX + 2, messageY + 2);
+                g2d.setColor(Color.WHITE);
+                g2d.drawString(message.get(i), messageX, messageY);
+
+                int counter = messageCounter.get(i) + 1;
+                messageCounter.set(i, counter);
+                messageY += 30;
+
+                if (messageCounter.get(i) > 180) {
+                    message.remove(i);
+                    messageCounter.remove(i);
+                }
+            }
+        }
+    }
+
+    private void drawInventory() {
+        int frameX = gamePanel.tileSize * 9;
+        int frameY = gamePanel.tileSize;
+        int frameWidth = gamePanel.tileSize * 6;
+        int frameHeight = gamePanel.tileSize * 5;
+
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        final int slotXStart = frameX + 20;
+        final int slotYStart = frameY + 20;
+        int slotX = slotXStart;
+        int slotY = slotYStart;
+        int slotSize = gamePanel.tileSize + 3;
+
+        //  DRAW PLAYER'S ITEMS
+        for (int i = 0; i < gamePanel.player.inventory.size(); i++) {
+
+            if (gamePanel.player.inventory.get(i) == gamePanel.player.currentWeapon ||
+                    gamePanel.player.inventory.get(i) == gamePanel.player.currentShield) {
+
+                g2d.setColor(new Color(240, 190, 90));
+                g2d.fillRoundRect(slotX, slotY, gamePanel.tileSize, gamePanel.tileSize, 10, 10);
+            }
+
+            g2d.drawImage(gamePanel.player.inventory.get(i).down1, slotX, slotY, null);
+
+            slotX += slotSize;
+
+            if (i == 4 || i == 9 || i == 14) {
+                slotX = slotXStart;
+                slotY += slotSize;
+            }
+        }
+
+        int cursorX = slotXStart + (slotSize * slotCol);
+        int cursorY = slotYStart + (slotSize * slotRow);
+        int cursorWidth = gamePanel.tileSize;
+        int cursorHeight = gamePanel.tileSize;
+
+        g2d.setColor(Color.WHITE);
+        g2d.setStroke(new BasicStroke(3));
+        g2d.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+
+        //  DESCRIPTION FRAME
+        int dFrameX = frameX;
+        int dFrameY = frameY + frameHeight;
+        int dFrameWidth = frameWidth;
+        int dFrameHeight = gamePanel.tileSize * 3;
+
+
+        //DRAW DESCRIPTION TEXT
+        int textX = dFrameX + 20;
+        int textY = dFrameY + gamePanel.tileSize;
+        g2d.setFont(g2d.getFont().deriveFont(24F));
+
+        int itemIndex = getItemIndexOnSlot();
+
+        if (itemIndex < gamePanel.player.inventory.size()) {
+
+            drawSubWindow(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
+
+            for (String line : gamePanel.player.inventory.get(itemIndex).description.split("\n")) {
+                g2d.drawString(line, textX, textY);
+                textY += 32;
+            }
+        }
+
+    }
+
+    public int getItemIndexOnSlot() {
+        int itemIndex = slotCol + (slotRow * 5);
+        return itemIndex;
     }
 
     private void drawCharacterStatsScreen() {
 
-        final int frameX = gamePanel.tileSize*2;
+        final int frameX = gamePanel.tileSize;
         final int frameY = gamePanel.tileSize;
-        final int frameWidth = gamePanel.tileSize*5;
-        final int frameHeight = gamePanel.tileSize*10;
+        final int frameWidth = gamePanel.tileSize * 5;
+        final int frameHeight = gamePanel.tileSize * 10;
 
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 

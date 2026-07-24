@@ -96,6 +96,7 @@ public class EventHandler {
             gamePanel.playSE(2);
             gamePanel.ui.currentDialog = "You drink the water.\nYou feel better!";
             gamePanel.player.hp = gamePanel.player.maxHp;
+            gamePanel.assetSetter.setMonster();
         }
     }
 }
