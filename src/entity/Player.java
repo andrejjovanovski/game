@@ -318,7 +318,7 @@ public class Player extends Entity {
     private void contactMonster(int monsterIndex) {
 
         if (monsterIndex != 999) {
-            if (!invincible) {
+            if (!invincible && !gamePanel.monster[monsterIndex].dying) {
                 gamePanel.playSE(6);
                 int damage = gamePanel.monster[monsterIndex].attack - defense;
                 if (damage < 0) {

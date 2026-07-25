@@ -46,6 +46,8 @@ public class Entity {
     public int speed;
     public int level;
     public int exp;
+    public int maxMana;
+    public int mana;
     public int strength;
     public int attack;
     public int defense;
@@ -54,11 +56,13 @@ public class Entity {
     public int coins;
     public Entity currentWeapon;
     public Entity currentShield;
+    public Projectile projectile;
 
     //  ITEM ATTRIBUTES
     public int attackValue;
     public int defenseValue;
     public String description = "";
+    public int useCost;
 
     //  TYPE
     public int type;
@@ -257,7 +261,6 @@ public class Entity {
         if (dyingCounter > interval * 7 && dyingCounter <= interval * 8) {changeAlpha(g2d, 1f);}
 
         if (dyingCounter > interval * 8) {
-            dying = false;
             alive = false;
         }
     }
